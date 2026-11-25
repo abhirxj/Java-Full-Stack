@@ -1,0 +1,39 @@
+.nav{
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: aliceblue;
+    background-color: var(--nav-color);
+    padding: 1rem;
+    color: var(--text-color);
+}
+.nav-links {
+  display: flex;
+  list-style: none;
+  gap: 1rem;
+}
+
+:root{
+    --bg-color: white;
+    --text-color: black;
+     --nav-color: #eeeeee;
+}
+body{
+    background-color: var(--bg-color);
+    color: var(--text-color);
+}
+
+.dark-theme{
+    --bg-color: #121212;
+    --text-color: white;
+    --nav-color: #252525;
+}
+a {
+    color: var(--text-color);
+}
+.switch-mode{
+    color: white;
+    background-color: #252525;
+    height:50px;
+    width: 80px;
+}

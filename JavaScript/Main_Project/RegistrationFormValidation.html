@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registration Form</title>
+    <style>
+        body{
+            font-family: Arial,sans-serif;
+            background-color: antiquewhite;
+        }
+        .container{
+            width: 300px;
+            margin: 100px auto;
+            padding: 25px;
+            background: white;
+            border-radius: 10px;
+        }
+        h2{
+            text-align: center;
+        }
+        label{
+            display: block;
+            margin-top: 15px;
+        }
+        input {
+            width: 100%;
+            padding: 10px;
+            margin-top: 5px;
+            box-sizing: border-box;
+        }
+
+        button {
+            width: 100%;
+            padding: 10px;
+            margin-top: 20px;
+            background: blue;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+
+        <div class="heading">
+            <h2>Create an Account</h2>
+            <p>Join us and start your journey</p>
+        </div>
+
+        <form id="signupform">
+            <label>Name</label>
+            <input type="text" id="name" placeholder="Enter your name">
+
+            <label>Email</label>
+            <input type="email" id="email" placeholder="Enter your email">
+
+            <label>Password</label>
+            <input type="password" id="password" placeholder="Enter your password">
+
+            <label>Confirm Password</label>
+            <input type="password" id="confirmpassword" placeholder="Enter your password">
+
+            <label>Date Of Birth</label>
+            <input type="date" id="DOB" placeholder="Enter your DOB">
+
+            <button type="submit">Sign Up</button>
+
+            <p id="message"></p>
+
+        </form>
+    </div>
+    <script>
+        let name = document.getElementById("name").value;
+        validateName(name);
+
+        let email = document.getElementById("email").value;
+        validateEmail(email);
+
+        let pass = document.getElementById("password").value;
+        validatePassword(pass);
+
+        let cpass = document.getElementById("confirmpassword").value;
+        // validatename(name);
+
+        let dob = document.getElementById("DOB").value;
+        // validatename(name);
+
+
+        let form = document.getElementById("signupform");
+
+        function validateName(name){
+            if(name === "")
+               return false;
+            return true;
+            // document.getElementById("message").innerText = "Please enter name";
+                
+        }
+        function validateEmail(name){
+            if(name === "")
+               return false;
+            return true; 
+            // document.getElementById("message").innerText = "Please enter email";
+                
+        }
+         function validatePassword(name){
+            if(name === "")
+               return false;
+            return true;    
+            // document.getElementById("message").innerText = "Please enter pass";
+                
+        }
+       
+    form.addEventListener("submit" , function(event){
+        event.preventDefault();
+
+        let name = document.getElementById("name").value;
+        let email = document.getElementById("email").value;
+        let pass = document.getElementById("password").value;
+        let cpass = document.getElementById("confirmpassword").value;
+        let dob = document.getElementById("DOB").value;
+
+        let message = document.getElementById("message");
+        
+         // Validation
+    if (!validateName(name)) {
+        message.innerText = "Please enter name";
+        return;
+    }
+
+    if (!validateEmail(email)) {
+        message.innerText = "Please enter email";
+        return;
+    }
+
+    if (!validatePassword(pass)) {
+        message.innerText = "Please enter password";
+        return;
+    }
+
+    if (pass !== cpass) {
+        message.innerText = "Passwords do not match";
+        return;
+    }
+
+    if (dob === "") {
+        message.innerText = "Please enter DOB";
+        return;
+    }
+
+    message.style.color = "green";
+    message.innerText = "Registration Successful!";
+
+    console.log(name);
+    console.log(email);
+    console.log(pass);
+    console.log(dob);
+
+    })
+    </script>
+</body>
+</html>
