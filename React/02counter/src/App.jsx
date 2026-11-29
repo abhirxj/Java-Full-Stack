@@ -11,6 +11,20 @@ function App() {
     
     counter = counter + 1;
     setCounter(counter)
+    
+    // counter = counter + 1;
+    // setCounter(counter)
+    // counter = counter + 1;
+    // setCounter(counter);
+    //Even is I use multiple methods only time setCounter will run because a batch will be made and inside the batch fibre will see same work being done therefore only one will run
+
+    //If explicity I want to repeat same work then use this
+    // setCounter(prevCounter => prevCounter + 1);
+    // setCounter(prevCounter => prevCounter + 1);
+    // setCounter(prevCounter => prevCounter + 1);
+    // setCounter(prevCounter => prevCounter + 1);
+
+
     console.log("clicked",counter);
   }
   const removeValue= () => {
